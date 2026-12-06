@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f7ff"/>
+      <stop offset="100%" stop-color="#b3e5fc"/>
+    </linearGradient>
+    <linearGradient id="pinkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8cfd6"/>
+      <stop offset="100%" stop-color="#e89ca8"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#f5e19c"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <filter id="drop" x="-5%" y="-5%" width="112%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" fill="#111827" font-size="20" font-weight="700">Reusable Booster Entry Guidance — Top-Level Closed Loop</text>
+
+  <!-- Target Block -->
+  <rect x="44" y="168" width="116" height="72" rx="4" fill="url(#cyanGrad)" stroke="#374151" stroke-width="1.6" filter="url(#drop)"/>
+  <text x="102" y="200" text-anchor="middle" fill="#111827" font-size="14" font-weight="600">Handoff</text>
+  <text x="102" y="220" text-anchor="middle" fill="#111827" font-size="14" font-weight="600">Target</text>
+  <text x="102" y="260" text-anchor="middle" fill="#4b5563" font-size="12">(x=0, y=0, z=3 km)</text>
+
+  <!-- Estimator & Mode Manager -->
+  <rect x="235" y="138" width="168" height="132" rx="4" fill="url(#pinkGrad)" stroke="#374151" stroke-width="1.6" filter="url(#drop)"/>
+  <text x="319" y="166" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Estimator &amp;</text>
+  <text x="319" y="185" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Mode Manager</text>
+  <text x="319" y="214" text-anchor="middle" fill="#374151" font-size="12">5 Hz | 0.2 s Comp.</text>
+  <text x="319" y="234" text-anchor="middle" fill="#374151" font-size="12">State: r̂, v̂, m̂, Mode</text>
+
+  <!-- Predictor & Guidance -->
+  <rect x="476" y="138" width="176" height="132" rx="4" fill="url(#pinkGrad)" stroke="#374151" stroke-width="1.6" filter="url(#drop)"/>
+  <text x="564" y="166" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Predictor &amp;</text>
+  <text x="564" y="185" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Guidance Law</text>
+  <text x="564" y="214" text-anchor="middle" fill="#374151" font-size="12">Online Rollout to 3 km</text>
+  <text x="564" y="234" text-anchor="middle" fill="#374151" font-size="12">Control Allocation</text>
+
+  <!-- Actuators & 3-DOF Plant -->
+  <rect x="726" y="138" width="184" height="132" rx="4" fill="url(#pinkGrad)" stroke="#374151" stroke-width="1.6" filter="url(#drop)"/>
+  <text x="818" y="166" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Actuators &amp;</text>
+  <text x="818" y="185" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">3-DOF Plant</text>
+  <text x="818" y="214" text-anchor="middle" fill="#374151" font-size="12">≥50 Hz RK4 + Aero</text>
+  <text x="818" y="234" text-anchor="middle" fill="#374151" font-size="12">Dispersed Env (Truth)</text>
+
+  <!-- Handoff Scope / Evaluator -->
+  <rect x="984" y="148" width="166" height="112" rx="4" fill="#ffffff" stroke="#111827" stroke-width="2" filter="url(#drop)"/>
+  <text x="1067" y="185" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">Handoff Gate</text>
+  <text x="1067" y="206" text-anchor="middle" fill="#374151" font-size="12.5">z = 3 km Interp.</text>
+  <text x="1067" y="226" text-anchor="middle" fill="#374151" font-size="12.5">q, g &amp; Corridor</text>
+
+  <!-- Feedback Block: Nav Delay & Noise -->
+  <rect x="520" y="348" width="210" height="72" rx="4" fill="url(#amberGrad)" stroke="#374151" stroke-width="1.6" filter="url(#drop)"/>
+  <text x="625" y="380" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Nav Delay &amp; Noise</text>
+  <text x="625" y="400" text-anchor="middle" fill="#374151" font-size="12">0.2 s Latency | 15 m, 0.8 m/s</text>
+
+  <!-- Forward Signals -->
+  <line x1="160" y1="204" x2="235" y2="204" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="403" y1="204" x2="476" y2="204" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="439" y="194" text-anchor="middle" fill="#374151" font-size="11.5">r̂, v̂, Mode</text>
+
+  <line x1="652" y1="204" x2="726" y2="204" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="689" y="194" text-anchor="middle" fill="#374151" font-size="11.5">u_cmd</text>
+
+  <line x1="910" y1="204" x2="984" y2="204" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="947" y="194" text-anchor="middle" fill="#374151" font-size="11.5">r, v, m</text>
+
+  <!-- Feedback Path -->
+  <path d="M 947 204 L 947 384 L 730 384" fill="none" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="840" y="374" text-anchor="middle" fill="#374151" font-size="12">Truth State (r_true, v_true)</text>
+
+  <path d="M 520 384 L 319 384 L 319 270" fill="none" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="418" y="372" text-anchor="middle" fill="#374151" font-size="12">r_nav, v_nav (No Truth)</text>
+
+  <!-- Internal u_cmd history loop -->
+  <path d="M 564 270 L 564 304 L 350 304 L 350 270" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="457" y="320" text-anchor="middle" fill="#6b7280" font-size="11">u_cmd history (0.2 s)</text>
+</svg>
